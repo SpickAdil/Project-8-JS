@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 8-JS</title>
+</head>
+<body>
+    <h2 id="output"></h2>
+
+
+    
+    <script>
+        class Person {
+            constructor(name, age) {
+                this.name = name;
+                this.age = age;
+            }
+
+            static category() {
+                return "This class stores personal information.";
+            }
+            getDetails() {
+                return "Name: " + this.name + ", Age: " + this.age;
+            }
+        }
+
+        class Student extends Person {
+            constructor(name, age, grade) {
+                super(name, age);
+                this.grade = grade;
+            }
+
+            showInfo() {
+                return this.getDetails() + ", Grade: " + this.grade;
+            }
+        }
+
+        document.getElementById("output").innerHTML = Person.category() + "<br><br>";
+        let student1 = new Student("Adil", 14, "9");
+
+        document.getElementById("output").innerHTML += student1.showInfo();
+        </script>
+</body>
+</html>
